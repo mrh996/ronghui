@@ -1,29 +1,35 @@
 <style>
-#overview{margin:28px 0;text-align:center;--line:#9bb3c7}
-#overview .root{display:inline-block;background:#153858;color:white;font:24px Georgia,serif;padding:12px 28px;border-radius:7px}
-.branches{display:grid;grid-template-columns:repeat(5,1fr);padding-top:24px;position:relative}
-.branches:before,.branch:before{content:"";position:absolute;top:0;left:50%;height:24px;border-left:1px solid var(--line)}
-.branch{position:relative;padding:24px 6px 0}
-.branch:after{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line)}
-.branch:first-child:after{left:50%}
-.branch:last-child:after{right:50%}
-.branch a{display:block;font-size:14px;line-height:1.4;padding:5px;color:#354f65}
-.branch .area{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:16px;font-weight:650;color:var(--ink);background:#f6f8fb;border-top:3px solid;border-radius:6px;padding:13px 5px;min-height:142px;margin-bottom:7px;text-wrap:balance}
-.branch .area:hover{background:#eaf1f7}
+#overview{position:relative;margin:24px auto 32px;width:680px;height:642px;text-align:center;isolation:isolate}
+#overview:before,#overview .root,#overview .branch{position:absolute;border-radius:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;flex-direction:column}
+#overview:before{content:"";left:50%;top:340px;width:436px;height:436px;border:2px solid #88a8be;box-shadow:0 0 0 7px #f2f6fa;z-index:-1}
+#overview .root{left:50%;top:340px;width:168px;height:168px;color:white;font:25px/1.2 Georgia,serif;background:radial-gradient(circle at 28% 18%,#26577b,#102e50 80%);box-shadow:0 0 0 6px white,0 0 0 7px #b6cbd9,0 8px 26px #13385220}
+#overview .branch{width:222px;height:222px;background:white;border:1.5px solid var(--ink);box-shadow:0 5px 17px #13385212;transition:box-shadow .2s}
+#overview .branch:is(:hover,:focus-within){box-shadow:0 5px 21px #13385229,0 0 0 3px #e6eef4}
+#overview .branch:nth-child(1){left:340px;top:122px}
+#overview .branch:nth-child(2){left:547px;top:273px}
+#overview .branch:nth-child(3){left:468px;top:516px}
+#overview .branch:nth-child(4){left:212px;top:516px}
+#overview .branch:nth-child(5){left:133px;top:273px}
+#overview a{display:block;color:#40576b;font:14px/1.35 system-ui,sans-serif;padding:2px 0;max-width:176px;text-wrap:balance}
+#overview .area{color:var(--ink);font:600 16px/1.24 system-ui,sans-serif;margin-bottom:4px;max-width:178px}
+#overview svg{display:block;width:30px;height:30px;margin:0 auto 6px}
+#overview .branch:nth-child(3) .area{font-size:15px}
 .row:target,h3:target{background:#eef6fb;outline:4px solid #eef6fb}
-@media(max-width:940px){
-#overview{text-align:left}
-.branches{display:block;margin-left:18px;border-left:1px solid var(--line);padding:0}
-.branches:before,.branch:before{display:none}
-.branch{padding:14px 0 0 18px}
-.branches .branch:after{top:40px;left:0;width:18px}
-.branch .area{flex-direction:row;min-height:0;border-top:0;border-left:3px solid;padding:9px;margin-bottom:2px}
-.area svg{flex:none;width:32px;height:32px}
-.branch a{display:inline-block;padding:6px 9px}
+@media(max-width:735px){
+#overview{height:auto;width:auto;text-align:left}
+#overview:before,.orbit-break{display:none}
+#overview .root,#overview .branches .branch{position:relative;left:auto;top:auto;transform:none;box-shadow:none;border:none;display:block;width:auto;height:auto;border-radius:0}
+#overview .root{background:none;color:#153858;margin-bottom:16px}
+#overview .branches{margin-left:23px;border-left:2px solid #c9dce6}
+#overview .branches .branch{padding:0 0 20px 36px;background:transparent}
+#overview .branches .branch:last-child{padding-bottom:0}
+#overview svg{position:absolute;left:-25px;top:0;width:48px;height:48px;padding:9px;border:1px solid currentColor;background:white;border-radius:50%}
+#overview .branch .area{max-width:none;display:block}
+#overview .branch a:not(.area){display:inline-block;max-width:none;padding:5px 12px 5px 0}
 }
 </style>
 <div id="overview" role="navigation" aria-label="Research areas and selected papers">
-<div class="root">Trustworthy AI</div>
+<div class="root">Trustworthy <br class="orbit-break">AI</div>
 <div class="branches">
 <div class="branch" style="--ink:#1d628e">
 <a class="area" href="#area0"><svg aria-hidden="true" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 6h34v23H21l-9 8v-8H5zM12 14h20M12 21h12"/></svg>LLM Safety &amp; Evaluation</a>
