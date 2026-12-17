@@ -1,34 +1,89 @@
+<style>
+#overview{margin:28px 0;text-align:center;--line:#9bb3c7}
+#overview .root{display:inline-block;background:#153858;color:white;font:24px Georgia,serif;padding:12px 28px;border-radius:7px}
+.branches{display:grid;grid-template-columns:repeat(5,1fr);padding-top:24px;position:relative}
+.branches:before,.branch:before{content:"";position:absolute;top:0;left:50%;height:24px;border-left:1px solid var(--line)}
+.branch{position:relative;padding:24px 6px 0}
+.branch:after{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line)}
+.branch:first-child:after{left:50%}
+.branch:last-child:after{right:50%}
+.branch a{display:block;font-size:14px;line-height:1.4;padding:5px;color:#354f65}
+.branch .area{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:16px;font-weight:650;color:var(--ink);background:#f6f8fb;border-top:3px solid;border-radius:6px;padding:13px 5px;min-height:142px;margin-bottom:7px;text-wrap:balance}
+.branch .area:hover{background:#eaf1f7}
+.row:target,h3:target{background:#eef6fb;outline:4px solid #eef6fb}
+@media(max-width:940px){
+#overview{text-align:left}
+.branches{display:block;margin-left:18px;border-left:1px solid var(--line);padding:0}
+.branches:before,.branch:before{display:none}
+.branch{padding:14px 0 0 18px}
+.branches .branch:after{top:40px;left:0;width:18px}
+.branch .area{flex-direction:row;min-height:0;border-top:0;border-left:3px solid;padding:9px;margin-bottom:2px}
+.area svg{flex:none;width:32px;height:32px}
+.branch a{display:inline-block;padding:6px 9px}
+}
+</style>
+<div id="overview" role="navigation" aria-label="Research areas and selected papers">
+<div class="root">Trustworthy AI</div>
+<div class="branches">
+<div class="branch" style="--ink:#1d628e">
+<a class="area" href="#area0"><svg aria-hidden="true" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 6h34v23H21l-9 8v-8H5zM12 14h20M12 21h12"/></svg>LLM Safety &amp; Evaluation</a>
+<a href="#llm-judges">LLM judges</a>
+<a href="#clucert">Robustness certification</a>
+<a href="#guardrails">Guardrails</a>
+</div>
+<div class="branch" style="--ink:#08796f">
+<a class="area" href="#area1"><svg aria-hidden="true" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 3 38 9v11q0 12-16 21Q6 32 6 20V9zM14 21l6 6 10-12"/></svg>Robustness &amp; Fairness</a>
+<a href="#concept-models">Concept models</a>
+<a href="#robust-fairness">Robust fairness</a>
+<a href="#3d-verification">3D verification</a>
+</div>
+<div class="branch" style="--ink:#65479a">
+<a class="area" href="#area2"><svg aria-hidden="true" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="34" r="4"/><circle cx="34" cy="9" r="4"/><path d="M13 34h18a6 6 0 0 0 0-12H13a6 6 0 0 1 0-12h10m-5-5 5 5-5 5"/></svg>Reinforcement Learning &amp; Embodied AI</a>
+<a href="#navigation">Navigation safety</a>
+<a href="#reward">Reward certification</a>
+<a href="#multi-agent">Multi-agent RL</a>
+</div>
+<div class="branch" style="--ink:#a04a32">
+<a class="area" href="#area3"><svg aria-hidden="true" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9c19 0 15 26 38 26M3 22h38M3 35C22 35 18 9 41 9M36 4l5 5-5 5M36 30l5 5-5 5"/></svg>Generative Models</a>
+<a href="#care-opd">Flow matching &amp; multi-teacher distillation</a>
+</div>
+<div class="branch" style="--ink:#476b31">
+<a class="area" href="#area4"><svg aria-hidden="true" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="m22 4 15 9v18l-15 9-15-9V13zM7 13l15 9 15-9M22 22v18"/><circle cx="22" cy="22" r="3" fill="white"/></svg>AI for Science</a>
+<a href="#spade">Crystal discovery</a>
+<a href="#thermorl">Protein design</a>
+</div>
+</div>
+</div>
 <p>* Corresponding author · † Equal contribution · <a href="https://scholar.google.com/citations?user=td_ct8MAAAAJ&amp;hl=en">Google Scholar ↗</a></p>
-<div class="topics"><a href="#area0">LLM Safety &amp; Evaluation</a><a href="#area1">Robustness &amp; Fairness</a><a href="#area2">Reinforcement Learning &amp; Embodied AI</a><a href="#area3">Generative Models</a><a href="#area4">AI for Science</a></div>
-<h3 id="area0">LLM Safety &amp; Evaluation</h3>
-<div class="row"><div class="label">ICLR 2027</div><div><strong><a href="https://openreview.net/forum?id=XhOtVNihIJ">When Do LLM Judges Favor Themselves? Dissociating Self-Recognition from Self-Preference</a></strong><small>Zixia Wang, Tianjin Huang, Jia Hu, Gaojie Jin*, <b>Ronghui Mu</b>* · <a href="https://openreview.net/pdf?id=XhOtVNihIJ">PDF</a></small></div></div>
+<h3 id="area0"><a href="#area0">LLM Safety &amp; Evaluation</a></h3>
+<div class="row" id="llm-judges"><div class="label">ICLR 2027</div><div><strong><a href="https://openreview.net/forum?id=XhOtVNihIJ">When Do LLM Judges Favor Themselves? Dissociating Self-Recognition from Self-Preference</a></strong><small>Zixia Wang, Tianjin Huang, Jia Hu, Gaojie Jin*, <b>Ronghui Mu</b>* · <a href="https://openreview.net/pdf?id=XhOtVNihIJ">PDF</a></small></div></div>
 <div class="row"><div class="label">ICLR 2027</div><div><strong><a href="https://openreview.net/forum?id=8QDDA81MPr">When Random Number Choices Break Confidence: Restoring Reliability in LLM Judgment Guarantee</a></strong><small>Xinyu Li, Zeyu Fu, Tianjin Huang, Andrew Howes, <b>Ronghui Mu</b>*, Gaojie Jin* · <a href="https://openreview.net/pdf?id=8QDDA81MPr">PDF</a></small></div></div>
 <div class="row"><div class="label">ICML 2026</div><div><strong><a href="https://arxiv.org/abs/2605.08876">OTora: A Unified Red Teaming Framework for Reasoning-Level Denial-of-Service in LLM Agents</a></strong><small>Xinyu Li, <b>Ronghui Mu</b>, Lin Li, Tianjin Huang, Gaojie Jin</small></div></div>
-<div class="row"><div class="label">AAAI 2026 · Oral</div><div><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/41137">CluCERT: Certifying LLM Robustness via Clustering-Guided Denoising Smoothing</a></strong><small>Zixia Wang, Gaojie Jin, Jia Hu, <b>Ronghui Mu</b>*</small></div></div>
+<div class="row" id="clucert"><div class="label">AAAI 2026 · Oral</div><div><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/41137">CluCERT: Certifying LLM Robustness via Clustering-Guided Denoising Smoothing</a></strong><small>Zixia Wang, Gaojie Jin, Jia Hu, <b>Ronghui Mu</b>*</small></div></div>
 <div class="row"><div class="label">AI Review 2025</div><div><strong><a href="https://dblp.org/rec/journals/air/DongMZSZWJQHMBH25">Safeguarding large language models: a survey. Artif. Intell. Rev</a></strong><small>Yi Dong†, <b>Ronghui Mu</b>†, Yanghao Zhang, Siqi Sun, Tianle Zhang, Changshun Wu, Gaojie Jin, Yi Qi, Jinwei Hu, Jie Meng, Saddek Bensalem, Xiaowei Huang</small></div></div>
 <div class="row"><div class="label">arXiv 2025</div><div><strong><a href="https://arxiv.org/abs/2508.19277">POT: Inducing Overthinking in LLMs via Black-Box Iterative Optimization</a></strong><small>Xinyu Li, Tianjin Huang, <b>Ronghui Mu</b>, Xiaowei Huang, Gaojie Jin</small></div></div>
-<div class="row"><div class="label">ICML 2024</div><div><strong><a href="https://openreview.net/forum?id=JvMLkGF2Ms">Position: Building Guardrails for Large Language Models Requires Systematic Design</a></strong><small>Yi Dong†, <b>Ronghui Mu</b>†, Gaojie Jin, Yi Qi, Jinwei Hu, Xingyu Zhao, Jie Meng, Wenjie Ruan, Xiaowei Huang</small></div></div>
+<div class="row" id="guardrails"><div class="label">ICML 2024</div><div><strong><a href="https://openreview.net/forum?id=JvMLkGF2Ms">Position: Building Guardrails for Large Language Models Requires Systematic Design</a></strong><small>Yi Dong†, <b>Ronghui Mu</b>†, Gaojie Jin, Yi Qi, Jinwei Hu, Xingyu Zhao, Jie Meng, Wenjie Ruan, Xiaowei Huang</small></div></div>
 <div class="row"><div class="label">AI Review 2024</div><div><strong><a href="https://link.springer.com/article/10.1007/s10462-024-10824-0">A survey of safety and trustworthiness of large language models through the lens of verification and validation</a></strong><small>Xiaowei Huang, Wenjie Ruan, Wei Huang, Gaojie Jin, Yi Dong, Changshun Wu, Saddek Bensalem, <b>Ronghui Mu</b>, Yi Qi, Xingyu Zhao, Kaiwen Cai, Yanghao Zhang, Sihao Wu, Peipei Xu, Dengyu Wu, Andre Freitas, Mustafa A Mustafa</small></div></div>
-<h3 id="area1">Robustness &amp; Fairness</h3>
-<div class="row"><div class="label">NeurIPS 2026</div><div><strong><a href="https://arxiv.org/abs/2609.38625">Interpretable but Fragile? Robustness of Concept Bottlenecks under Geometric-Semantic Perturbations</a></strong><small>Hanwei Zhang, Tianma Hu, Gaojie Jin, Xu Cheng, <b>Ronghui Mu</b>*</small></div></div>
+<h3 id="area1"><a href="#area1">Robustness &amp; Fairness</a></h3>
+<div class="row" id="concept-models"><div class="label">NeurIPS 2026</div><div><strong><a href="https://arxiv.org/abs/2609.38625">Interpretable but Fragile? Robustness of Concept Bottlenecks under Geometric-Semantic Perturbations</a></strong><small>Hanwei Zhang, Tianma Hu, Gaojie Jin, Xu Cheng, <b>Ronghui Mu</b>*</small></div></div>
 <div class="row"><div class="label">CVPR 2026 · Oral</div><div><strong><a href="https://arxiv.org/abs/2603.16732">Confusion-Aware Spectral Regularizer for Long-Tailed Recognition</a></strong><small>Ziquan Zhu, Gaojie Jin, Hanruo Zhu, Si-Yuan Lu, Yunxiao Zhang, Zeyu Fu, <b>Ronghui Mu</b>, Guoqiang Zhang, Zhao Sun, Yuhang Xia, Jiaxing Shang, Xiang Li, Lu Liu, Tianjin Huang</small></div></div>
 <div class="row"><div class="label">IEEE TIFS 2025</div><div><strong><a href="https://dblp.org/rec/journals/tifs/JinMYHZ25">Invariant Correlation of Representation With Label. IEEE Trans. Inf. Forensics Secur</a></strong><small>Gaojie Jin, <b>Ronghui Mu</b>, Xinping Yi, Xiaowei Huang, Lijun Zhang</small></div></div>
-<div class="row"><div class="label">ICLR 2025</div><div><strong><a href="https://arxiv.org/abs/2501.13273">Enhancing Robust Fairness via Confusional Spectral Regularization</a></strong><small>Gaojie Jin, Sihao Wu, Jiaxu Liu, Tianjin Huang, <b>Ronghui Mu</b></small></div></div>
+<div class="row" id="robust-fairness"><div class="label">ICLR 2025</div><div><strong><a href="https://arxiv.org/abs/2501.13273">Enhancing Robust Fairness via Confusional Spectral Regularization</a></strong><small>Gaojie Jin, Sihao Wu, Jiaxu Liu, Tianjin Huang, <b>Ronghui Mu</b></small></div></div>
 <div class="row"><div class="label">arXiv 2025</div><div><strong><a href="https://arxiv.org/abs/2503.17172">Principal Eigenvalue Regularization for Improved Worst-Class Certified Robustness of Smoothed Classifiers</a></strong><small>Gaojie Jin, Tianjin Huang, <b>Ronghui Mu</b>, Xiaowei Huang</small></div></div>
 <div class="row"><div class="label">CVPR 2024</div><div><strong><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_Towards_Fairness-Aware_Adversarial_Learning_CVPR_2024_paper.html">Towards Fairness-Aware Adversarial Learning</a></strong><small>Yanghao Zhang, Tianle Zhang, <b>Ronghui Mu</b>, Xiaowei Huang, Wenjie Ruan</small></div></div>
 <div class="row"><div class="label">Machine Learning 2024</div><div><strong><a href="https://link.springer.com/article/10.1007/s10994-023-06437-3">Nrat: towards adversarial training with inherent label noise</a></strong><small>Zhen Chen, Fu Wang, <b>Ronghui Mu</b>, Peipei Xu, Xiaowei Huang, Wenjie Ruan</small></div></div>
 <div class="row"><div class="label">ICASSP 2024</div><div><strong><a href="https://ieeexplore.ieee.org/abstract/document/10446884">DeepGRE: Global Robustness Evaluation of Deep Neural Networks</a></strong><small>Tianle Zhang, Jiaxu Liu, Yanghao Zhang, <b>Ronghui Mu</b>, Wenjie Ruan</small></div></div>
 <div class="row"><div class="label">IJCAI 2024</div><div><strong><a href="https://www.ijcai.org/proceedings/2024/0062.pdf">PRASS: Probabilistic Risk-averse Robust Learning with Stochastic Search</a></strong><small>Tianle Zhang, Yanghao Zhang, <b>Ronghui Mu</b>, Jiaxu Liu, Jonathan Fieldsend, Wenjie Ruan</small></div></div>
 <div class="row"><div class="label">Neural Networks 2024</div><div><strong><a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608023006792">Enhancing robustness in video recognition models: Sparse adversarial attacks and beyond</a></strong><small><b>Ronghui Mu</b>, Leandro Soriano Marcolino, Qiang Ni, Wenjie Ruan</small></div></div>
-<div class="row"><div class="label">Machine Learning 2024</div><div><strong><a href="https://link.springer.com/article/10.1007/s10994-022-06235-3">3DVerifier: efficient robustness verification for 3D point cloud models</a></strong><small><b>Ronghui Mu</b>, Wenjie Ruan, Leandro S Marcolino, Qiang Ni</small></div></div>
+<div class="row" id="3d-verification"><div class="label">Machine Learning 2024</div><div><strong><a href="https://link.springer.com/article/10.1007/s10994-022-06235-3">3DVerifier: efficient robustness verification for 3D point cloud models</a></strong><small><b>Ronghui Mu</b>, Wenjie Ruan, Leandro S Marcolino, Qiang Ni</small></div></div>
 <div class="row"><div class="label">CVPR 2023</div><div><strong><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Jin_Randomized_Adversarial_Training_via_Taylor_Expansion_CVPR_2023_paper.html">Randomized adversarial training via taylor expansion</a></strong><small>Gaojie Jin, Xinping Yi, Dengyu Wu, <b>Ronghui Mu</b>, Xiaowei Huang</small></div></div>
 <div class="row"><div class="label">BMVC 2021</div><div><strong><a href="https://arxiv.org/abs/2111.05468">Sparse Adversarial Video Attacks with Spatial Transformations</a></strong><small><b>Ronghui Mu</b>, Wenjie Ruan, Leandro Soriano Marcolino, Qiang Ni</small></div></div>
-<h3 id="area2">Reinforcement Learning &amp; Embodied AI</h3>
-<div class="row"><div class="label">IJCAI 2025</div><div><strong><a href="https://arxiv.org/abs/2508.05855">Safety of Embodied Navigation: A Survey</a></strong><small>Zixia Wang, Jia Hu, <b>Ronghui Mu</b>*</small></div></div>
-<div class="row"><div class="label">AAAI 2024</div><div><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/30139">Reward Certification for Policy Smoothed Reinforcement Learning</a></strong><small><b>Ronghui Mu</b>, Leandro Soriano Marcolino, Yanghao Zhang, Tianle Zhang, Xiaowei Huang, Wenjie Ruan</small></div></div>
-<div class="row"><div class="label">AAAI 2023</div><div><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/26756">Certified Policy Smoothing for Cooperative Multi-Agent Reinforcement Learning</a></strong><small><b>Ronghui Mu</b>, Wenjie Ruan, Leandro Soriano Marcolino, Gaojie Jin, Qiang Ni</small></div></div>
-<h3 id="area3">Generative Models</h3>
-<div class="row"><div class="label">AAAI 2027</div><div><strong><a href="https://openreview.net/forum?id=0AnVY6s5Lr">CARE-OPD: Calibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models</a></strong><small>Tiankuo Hou, Zhong Fan, <b>Ronghui Mu</b>*, Xiaoyang Wang* · <a href="https://openreview.net/pdf?id=0AnVY6s5Lr">PDF</a></small></div></div>
-<h3 id="area4">AI for Science</h3>
-<div class="row"><div class="label">AAAI 2027</div><div><strong><a href="https://openreview.net/forum?id=DJr4W6S7ET">SPADE: Budgeted Cross-Modal Retrieval for Raman-Guided Discovery of Two-Dimensional Crystals</a></strong><small>Xiangwen Wang, Ziwei Wang, <b>Ronghui Mu</b>, Qian Yang · <a href="https://openreview.net/pdf?id=DJr4W6S7ET">PDF</a></small></div></div>
-<div class="row"><div class="label">arXiv 2025</div><div><strong><a href="https://arxiv.org/abs/2507.18816">ThermoRL: Structure-Aware Reinforcement Learning for Protein Mutation Design to Enhance Thermostability</a></strong><small>Xiangwen Wang, Gaojie Jin, Xiaowei Huang, <b>Ronghui Mu</b>*</small></div></div>
+<h3 id="area2"><a href="#area2">Reinforcement Learning &amp; Embodied AI</a></h3>
+<div class="row" id="navigation"><div class="label">IJCAI 2025</div><div><strong><a href="https://arxiv.org/abs/2508.05855">Safety of Embodied Navigation: A Survey</a></strong><small>Zixia Wang, Jia Hu, <b>Ronghui Mu</b>*</small></div></div>
+<div class="row" id="reward"><div class="label">AAAI 2024</div><div><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/30139">Reward Certification for Policy Smoothed Reinforcement Learning</a></strong><small><b>Ronghui Mu</b>, Leandro Soriano Marcolino, Yanghao Zhang, Tianle Zhang, Xiaowei Huang, Wenjie Ruan</small></div></div>
+<div class="row" id="multi-agent"><div class="label">AAAI 2023</div><div><strong><a href="https://ojs.aaai.org/index.php/AAAI/article/view/26756">Certified Policy Smoothing for Cooperative Multi-Agent Reinforcement Learning</a></strong><small><b>Ronghui Mu</b>, Wenjie Ruan, Leandro Soriano Marcolino, Gaojie Jin, Qiang Ni</small></div></div>
+<h3 id="area3"><a href="#area3">Generative Models</a></h3>
+<div class="row" id="care-opd"><div class="label">AAAI 2027</div><div><strong><a href="https://openreview.net/forum?id=0AnVY6s5Lr">CARE-OPD: Calibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models</a></strong><small>Tiankuo Hou, Zhong Fan, <b>Ronghui Mu</b>*, Xiaoyang Wang* · <a href="https://openreview.net/pdf?id=0AnVY6s5Lr">PDF</a></small></div></div>
+<h3 id="area4"><a href="#area4">AI for Science</a></h3>
+<div class="row" id="spade"><div class="label">AAAI 2027</div><div><strong><a href="https://openreview.net/forum?id=DJr4W6S7ET">SPADE: Budgeted Cross-Modal Retrieval for Raman-Guided Discovery of Two-Dimensional Crystals</a></strong><small>Xiangwen Wang, Ziwei Wang, <b>Ronghui Mu</b>, Qian Yang · <a href="https://openreview.net/pdf?id=DJr4W6S7ET">PDF</a></small></div></div>
+<div class="row" id="thermorl"><div class="label">arXiv 2025</div><div><strong><a href="https://arxiv.org/abs/2507.18816">ThermoRL: Structure-Aware Reinforcement Learning for Protein Mutation Design to Enhance Thermostability</a></strong><small>Xiangwen Wang, Gaojie Jin, Xiaowei Huang, <b>Ronghui Mu</b>*</small></div></div>
