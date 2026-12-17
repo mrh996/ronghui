@@ -13,7 +13,7 @@ redirect_from:
 <h1>Ronghui Mu</h1>
 <p class="role">Lecturer (Assistant Professor) · University of Exeter</p>
 <p>I study how to test and certify the safety of AI systems. My group investigates how language models judge their own outputs, how visual models respond to small changes in their inputs, and how reinforcement learning agents make decisions under uncertainty.</p>
-<p>I work in the Department of Computer Science at Exeter. Before joining Exeter, I was a postdoctoral researcher at the University of Liverpool with Prof. Xiaowei Huang. I earned my PhD in Artificial Intelligence at Lancaster University under the supervision of Prof. Wenjie Ruan and Dr. Leandro Marcolino.</p>
+<p>I work in the Department of Computer Science at Exeter. Before joining Exeter, I was a postdoctoral researcher at the University of Liverpool with Prof. Xiaowei Huang. I earned my PhD in Artificial Intelligence at Lancaster University under the supervision of Prof. Wenjie Ruan, Dr. Leandro Marcolino, and Prof. Qiang Ni.</p>
 <div class="links"><a href="mailto:carolinemu96@yahoo.com">Email</a><a href="https://scholar.google.com/citations?user=td_ct8MAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://dblp.org/pid/306/1456.html">DBLP ↗</a><a href="https://trugreen-ai-lab.github.io/TruGreen-AI-Lab/#/">TruGreen AI Lab ↗</a></div>
 </div></div>
 <h2 id="news">News</h2>
